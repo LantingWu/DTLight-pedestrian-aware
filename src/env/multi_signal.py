@@ -21,7 +21,7 @@ class MultiSignal(gym.Env):
                  warmup=0, beta=0.0, offline_rl=None):
         self.libsumo = libsumo
         # print(map_name, net, state_fn.__name__, reward_fn.__name__)
-        self.log_dir = log_dir
+        self.log_dir = os.path.join(log_dir, "")
         self.net = net
         self.route = route
         self.gui = gui
@@ -106,7 +106,7 @@ class MultiSignal(gym.Env):
             traci.switch(self.connection_name)
         traci.close()
         self.connection_name = run_name + '-' + map_name + '-' + str(len(lights)) + '-' + state_fn.__name__ + '-' + reward_fn.__name__
-        os.makedirs(log_dir+self.connection_name, exist_ok=True)
+        os.makedirs(self.log_dir + self.connection_name, exist_ok=True)
         self.sumo_cmd = None
         print('Connection ID', self.connection_name)
 
